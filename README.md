@@ -1,3 +1,27 @@
+# cuPDLP.jl — iterative refinement fork
+
+Fork of [jinwen-yang/cuPDLP.jl](https://github.com/jinwen-yang/cuPDLP.jl), a
+GPU implementation of the primal–dual hybrid gradient method for linear
+programming (Julia, CUDA.jl).
+
+## About this fork
+
+- **Question.** How accurate can a GPU first-order LP solver get, and how can
+  its numerical accuracy be improved on hard (e.g., near-degenerate) instances?
+- **What was added (2024–2025, N. Acevedo Villena).** Iterative refinement
+  around and inside cuPDLP (PDLP → IR → PDLP), residual-based and matrix
+  scaling variants, and benchmarking scripts
+  (`src/iter_ref_pdhg_gpu.jl`, `src/clean_iterative_refinement.jl`,
+  `scripts/*iterative_refinement*.jl`). Raw iteration and instance results are
+  the `instances_*.csv` / `iterations_*.csv` files.
+- **Status.** Experimental research code, not a maintained solver; `*_old.jl`
+  files keep earlier versions for comparison. See `git log` for the change history
+  relative to upstream.
+
+The original README follows.
+
+---
+
 # cuPDLP.jl
 
 This repository contains experimental code for solving linear programming using first-order methods on NVIDIA GPUs. 
